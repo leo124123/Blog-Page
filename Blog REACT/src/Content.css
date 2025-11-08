@@ -1,0 +1,105 @@
+
+.hero {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 420px;
+  padding: 48px 0 0 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 32px;
+}
+
+.hero__left {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  min-width: 320px;
+  max-width: 540px;
+}
+
+.hero__left h1 {
+      font-family: "Literata", serif;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hero__left p {
+  font-size: 18px;
+  color: #444;
+  line-height: 1.5;
+    font-family: "Inter", sans-serif;
+}
+
+.input-group {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5;
+  box-shadow: 0 2px 8px #0001;
+  max-width: 420px;
+  margin-top: 12px;
+  border: 1px solid transparent; /* inicial transparente */
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input {
+  flex: 1;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+  background: transparent;
+  outline: none;
+  
+}
+
+/* Cuando el input está en focus → borde azul */
+.input-group:focus-within {
+  border: 1px solid #5b7cff;
+  box-shadow: 0 0 0 3px rgba(91, 124, 255, 0.2);
+      
+}
+
+/* Botón normal */
+.input-group button {
+  background: linear-gradient(90deg, #2949d3, #5b7cff);
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  padding: 0 2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.4s ease, transform 0.2s ease;
+  border-radius: 0; /* evita esquinas raras */
+      
+}
+
+/* Botón hover */
+.input-group button:hover {
+  background: linear-gradient(90deg, #1d357a, #e8e9ee);
+  transform: scale(1.01);
+      box-sizing: inherit;
+}
+
+.hero__right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__right img {
+  max-width: 608px;
+  width: 100%;
+  height: 456px;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 4px 32px #0001;
+  object-fit: cover;
+}

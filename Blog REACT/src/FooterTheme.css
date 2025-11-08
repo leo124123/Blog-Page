@@ -1,0 +1,55 @@
+/* ----- Estilo del selector ----- */
+.theme-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: white;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ----- Temas globales ----- */
+
+/* Modo por defecto */
+body.theme-light {
+  background: #ffffff;
+  color: #111;
+}
+
+/* Modo oscuro */
+body.theme-dark {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* Midnight (azul oscuro suave) */
+body.theme-midnight {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+/* Ivory (crema claro) */
+body.theme-ivory {
+  background: #fdf6ec;
+  color: #222;
+}
+
+/* Skyblue (azul pastel) */
+body.theme-skyblue {
+  background: #e0f2ff;
+  color: #003366;
+}
+
+/* System (usa el modo del navegador) */
+@media (prefers-color-scheme: dark) {
+  body.theme-system {
+    background: #0f172a;
+    color: #e5e7eb;
+  }
+}
+@media (prefers-color-scheme: light) {
+  body.theme-system {
+    background: #ffffff;
+    color: #111;
+  }
+}

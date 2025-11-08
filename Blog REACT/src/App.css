@@ -1,0 +1,412 @@
+* { 
+  font-family: "Inter", sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: fixed; /* Fijo en la parte superior */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: transparent;
+}
+
+/* ===== Contenedor interno ===== */
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 8px auto;
+  padding: 15px 32px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+/* Efecto cuando haces scroll */
+.header__container.scrolled {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+  transform: translateY(1px);
+}
+
+/* ===== Logo (solo la imagen) ===== */
+.header__logo img {
+  display: block;
+  max-width: 199px;
+  height: 36px;
+  object-fit: contain;
+  border-style: none;
+}
+
+/* ===== Navegación ===== */
+.header__nav ul {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  margin: 15px;
+  padding: 0;
+}
+
+/* ===== Navegación ===== */
+.header__nav a {
+  position: relative;
+  text-decoration: none;
+  color: #404040;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+
+/* Línea animada */
+.header__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px; /* distancia debajo del texto */
+  width: 100%;
+  height: 2px;
+  background: #222;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+  border-radius: 2px;
+}
+
+/* Efecto hover y activo */
+.header__nav a:hover,
+.header__nav a.active {
+  color: #222;
+  background: #f2f2f2;
+}
+
+/* Activa la línea al hacer hover o activo */
+.header__nav a:hover::after,
+.header__nav a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+/* ===== Acciones (Search, Log In, Subscribe) ===== */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 16px;
+  color: #404040;
+}
+
+/* Botón lupa */
+.header__icon-btn {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.2s, background 0.2s;
+  width: 40px;
+}
+
+.header__icon-btn:hover {
+  background: #f9f9f9;
+  box-shadow: 0 2px 8px #0001;
+}
+
+/* Botón Log In */
+.header__login-btn {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: .9rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+.header__login-btn:hover {
+  background: #f9f9f9;
+  box-shadow: 0 2px 8px #0001;
+}
+
+/* Botón Subscribe */
+.header__subscribe-btn {
+  background: #2949d3;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.header__subscribe-btn:hover {
+  background: #1d357a;
+}
+
+/* ===== SUBNAV ===== */
+.subnav {
+  width: 100%;
+  background: #fff;
+  margin: 0 auto 12px auto;
+  box-shadow: 0 2px 16px #0001;
+  border-radius: 0 0 16px 16px;
+  max-width: 1200px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+
+  /* Animación de aparición */
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: slideDown 0.5s ease-out forwards;
+}
+
+/* Lista de enlaces */
+.subnav__list {
+  margin-left: 1%;
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  width: 100%;
+  justify-content: center;
+  padding: 25px 0;
+}
+.subnav__list li a {
+  position: relative;
+  color: #222;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 4px 2px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Línea animada debajo */
+.subnav__list li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px; /* distancia debajo del texto */
+  width: 100%;
+  height: 2px;
+  background: #2949d3;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+  border-radius: 2px;
+}
+
+/* Hover: cambia color + activa línea */
+.subnav__list li a:hover {
+  background: #f2f2f2;
+  color: #222;
+}
+
+.subnav__list li a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ===== Animación ===== */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Espaciado general (para evitar que el header tape el contenido) ===== */
+body {
+  padding-top: 100px; /* Ajusta según la altura del header */
+}
+
+
+
+/*Parte del icono de la lupa*\
+
+/* Fondo con desenfoque blanco */
+.search-overlay-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(220, 215, 215, 0); /* blanco translúcido */
+  backdrop-filter: blur(3px);            /* efecto desenfoque */
+  -webkit-backdrop-filter: blur(-3px);    /* soporte Safari */
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Caja del input */
+.search-overlay {
+  margin-top: 80px; /* espacio desde el header */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(243, 241, 241, 0.157);
+  padding: 0.5rem 1rem;
+  width: 500px;
+  max-width: 90%;
+  animation: fadeIn 0.25s ease-out;
+}
+
+/* Input */
+.search-overlay input {
+  width: 100%;
+  border: none;
+  font-size: 1rem;
+  padding: 0.75rem 0;
+  outline: none;
+  background: transparent;
+  color: #333;
+}
+
+.search-overlay input::placeholder {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Overlay con blur blanco */
+.modal-overlay {
+  
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(-5px);
+  background: rgba(255, 255, 255, 0.6); /* blur blanco */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* arriba */
+  padding-top: 8%; /* ajusta la altura desde arriba */
+  z-index: 999;
+}
+
+/* Caja modal */
+.modal {
+  background: #fff;
+  border-radius: 16px; /* un poco más redondeado */
+  padding: 3rem 2.5rem; /* MÁS espacio interno */
+  width: 100%;
+  max-width: 500px;
+  min-height: 380px; /* altura mínima, pero flexible */
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  position: relative;
+  animation: fadeIn 0.25s ease;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Botón cerrar */
+.modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* Contenido */
+.modal__content {
+  text-align: center;
+}
+
+.modal__logo {
+  width: 185px; /* un poquito más grande */
+  margin-bottom: 1.5rem;
+  margin-right: 20px;
+}
+
+.modal h2 {
+  font-size: 1.6rem;
+  margin-bottom: 2rem;
+}
+
+/* Inputs */
+.modal input[type="email"] {
+  width: 100%;
+  padding: 1rem 1.2rem; /* más espacio interno */
+  margin-top: 0.8rem;
+  margin-bottom: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+}
+.modal label { 
+  margin-left: 15px;
+  display: flex;
+font-size: 15px;
+}
+/* Botón */
+.modal__btn {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 10px;
+  border: none;
+  background-color: #1a38f8;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.modal__btn:hover {
+  background-color: #152ecc;
+}
+
+/* Footer */
+.modal__footer {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.modal__footer a {
+  color: #1a38f8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+
+
+
+
